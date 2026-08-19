@@ -1,16 +1,102 @@
-# React + Vite
+# 🧱 Muro Interactivo
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Aplicación web desarrollada como proyecto final utilizando **JavaScript ES6, React y Firebase**.
 
-Currently, two official plugins are available:
+El sistema permite a los visitantes visualizar publicaciones de la comunidad y a los usuarios registrados crear publicaciones mediante un sistema de autenticación.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## 🚀 Tecnologías utilizadas
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- JavaScript ES6
+- React
+- Vite
+- Firebase Authentication
+- Cloud Firestore
+- React Router DOM
+- HTML5
+- CSS3
 
-## Expanding the Oxlint configuration
+---
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## 📋 Funcionalidades
+
+### 👀 1. Ver publicaciones
+
+Los visitantes pueden acceder al muro sin necesidad de iniciar sesión y visualizar las publicaciones realizadas por los usuarios.
+
+### 📝 2. Crear cuenta
+
+Los usuarios pueden registrarse proporcionando:
+
+- Nombre
+- Apellido
+- Usuario
+- Clave
+
+La autenticación es gestionada mediante **Firebase Authentication**.
+
+Los datos del perfil se almacenan en **Cloud Firestore**.
+
+### 🔐 3. Iniciar sesión
+
+Los usuarios registrados pueden iniciar sesión utilizando:
+
+- Usuario
+- Clave
+
+Firebase Authentication se encarga de validar las credenciales.
+
+### 📢 4. Crear publicaciones
+
+Solo los usuarios autenticados pueden crear nuevas publicaciones.
+
+Cada publicación almacena:
+
+- Contenido
+- Usuario
+- ID del usuario
+- Fecha de publicación
+
+Las publicaciones se almacenan en Cloud Firestore.
+
+---
+
+## 🏗️ Estructura del proyecto
+
+```text
+muro-interactivo/
+│
+├── public/
+│
+├── src/
+│   │
+│   ├── components/
+│   │   ├── Navbar.jsx
+│   │   ├── Post.jsx
+│   │   ├── PostForm.jsx
+│   │   └── PostList.jsx
+│   │
+│   ├── context/
+│   │   └── AuthContext.jsx
+│   │
+│   ├── pages/
+│   │   ├── Home.jsx
+│   │   ├── Login.jsx
+│   │   └── Register.jsx
+│   │
+│   ├── services/
+│   │   ├── authService.js
+│   │   └── postService.js
+│   │
+│   ├── App.jsx
+│   ├── App.css
+│   ├── firebase.js
+│   ├── index.css
+│   └── main.jsx
+│
+├── .gitignore
+├── index.html
+├── package.json
+├── package-lock.json
+└── vite.config.js
